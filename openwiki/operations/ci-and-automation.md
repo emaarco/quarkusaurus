@@ -5,7 +5,7 @@ description: The GitHub Actions workflows that build and test every pull request
 tags: [ci, github-actions, dependabot, automerge, openwiki, github-pages]
 verified:
   - by: openwiki/0.5.2
-    at: 2026-11-02T14:49:19.155Z
+    at: 2026-12-07T18:31:32.278Z
 sources:
   - id: openwiki-source-1307a98427393d045f958ba3
     resource: repo://.github/CODEOWNERS
@@ -21,7 +21,7 @@ sources:
     resource: repo://.github/workflows/openwiki-update.yml
   - id: openwiki-source-f5a489e5822d87c0b8fc66ef
     resource: repo://.mcp.json
-generated: { by: "claude-code", at: "2026-09-16T13:49:10.171Z" }
+generated: { by: "claude-code", at: "2026-12-07T18:31:32.278Z" }
 ---
 
 # CI and Repository Automation
@@ -63,6 +63,8 @@ Because step 4 depends on the jar from step 2, the two suites run sequentially i
 | Gradle (version catalog) | `/` | `backend-dependencies` |
 | npm (Playwright suite) | `/e2e` | `e2e-dependencies` |
 | GitHub Actions | `/` | `github-actions` |
+
+Each stream also has a `cooldown`: Dependabot waits 7 days after a release before proposing it, and 14 days for semver-major updates (Gradle and npm only; GitHub Actions uses the 7-day default).
 
 `dependabot-automerge.yml` runs on Dependabot pull requests only. It reads the update type via `dependabot/fetch-metadata` and, for semver patch and minor updates, enables squash auto-merge with a five-attempt retry loop to absorb a known race when enabling auto-merge. Major updates are left for a human. Auto-merge still waits for the required **Build with Gradle** check, so a failing build blocks the merge.
 
