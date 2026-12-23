@@ -63,13 +63,13 @@ Adapters → Ports → Application Services → Domain
 Controllers depend on use case interfaces, services implement use cases and call outbound ports, repositories implement outbound ports.
 
 ### Key Technologies
-- **Quarkus 3.28.1** - Application framework
-- **Kotlin 2.2.20** - Primary language
+- **Quarkus 4.0.1** - Application framework
+- **Kotlin 2.4.21** - Primary language
 - **Java 21** - JVM target
 - **JAX-RS (RESTEasy)** - REST API endpoints
 - **Jackson** - JSON serialization
 - **CDI/Arc** - Dependency injection
-- **JUnit 5 + RestAssured** - Testing
+- **JUnit 6 + RestAssured** - Testing
 
 ### Quarkus-Specific Notes
 - `@ApplicationScoped` beans must be open - handled by `kotlin-allopen` plugin
@@ -81,6 +81,7 @@ Controllers depend on use case interfaces, services implement use cases and call
 Tests are in `src/test/kotlin/de/emaarco/`
 - `TaskResourceTest.kt` - Unit tests with `@QuarkusTest`
 - `TaskResourceIT.kt` - Integration tests
+- `example/ArchitectureTest.kt` - ArchUnit rules for the layers described above, defined in `architecture/HexagonalArchitectureTest.kt`
 
 RestAssured used for API testing with given/when/then syntax.
 
