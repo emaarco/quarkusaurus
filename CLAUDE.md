@@ -81,7 +81,7 @@ Controllers depend on use case interfaces, services implement use cases and call
 Tests are in `src/test/kotlin/de/emaarco/`
 - `TaskResourceTest.kt` - Unit tests with `@QuarkusTest`
 - `TaskResourceIT.kt` - Integration tests
-- `HexagonalArchitectureTest.kt` - ArchUnit rules for the layers described above
+- `example/ArchitectureTest.kt` - ArchUnit rules for the layers described above, defined in `architecture/HexagonalArchitectureTest.kt`
 
 RestAssured used for API testing with given/when/then syntax.
 
