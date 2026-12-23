@@ -18,6 +18,7 @@ dependencies {
     implementation(libs.bundles.quarkus.rest)
     implementation(libs.bundles.kotlin.support)
     testImplementation(libs.bundles.quarkus.test)
+    testImplementation(libs.archunit)
 }
 
 allOpen {
