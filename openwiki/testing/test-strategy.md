@@ -5,7 +5,7 @@ description: The two test layers of Quarkusaurus, RestAssured tests in JVM and p
 tags: [testing, quarkus-test, rest-assured, playwright, e2e, integration-test]
 verified:
   - by: openwiki/0.5.2
-    at: 2026-09-21T12:11:58.712Z
+    at: 2026-12-28T15:38:53.484Z
 sources:
   - id: openwiki-source-2a9daaac1604f238ef4c63fb
     resource: repo://build.gradle.kts
@@ -13,11 +13,15 @@ sources:
     resource: repo://e2e/playwright.config.js
   - id: openwiki-source-5849d38d832288c50c5c9d2b
     resource: repo://e2e/tests/app.spec.js
+  - id: openwiki-source-64135eebfb5f6318ef920344
+    resource: repo://src/test/kotlin/de/emaarco/architecture/HexagonalArchitectureTest.kt
+  - id: openwiki-source-06bf771da4cf7b0c2ff5cd0f
+    resource: repo://src/test/kotlin/de/emaarco/example/ArchitectureTest.kt
   - id: openwiki-source-019c9a14ada8dd3f78ea2129
     resource: repo://src/test/kotlin/de/emaarco/TaskResourceIT.kt
   - id: openwiki-source-dee6aa68ea32c80a02769a80
     resource: repo://src/test/kotlin/de/emaarco/TaskResourceTest.kt
-generated: { by: "claude-code", at: "2026-09-16T13:49:10.171Z" }
+generated: { by: "claude-code", at: "2026-12-28T15:38:53.484Z" }
 ---
 
 # Test Strategy
@@ -57,6 +61,10 @@ Run them with:
 ```
 
 The `kotlin-allopen` plugin opens `@QuarkusTest` classes, and `TaskResourceTest` is additionally declared `open` so it can be subclassed.
+
+## Architecture tests with ArchUnit
+
+`example/ArchitectureTest` subclasses the abstract `architecture/HexagonalArchitectureTest`, passing the root package `de.emaarco.example`. The base class imports production classes only (tests excluded) and checks the layering, a technology-neutral domain, interface-only ports, one inbound port per service, and that outbound adapters implement an outbound port. These are plain JUnit tests with no Quarkus boot, and run as part of `./gradlew test`. See [Hexagonal Architecture](../architecture/hexagonal-architecture.md) for the rules.
 
 ## Browser tests with Playwright
 

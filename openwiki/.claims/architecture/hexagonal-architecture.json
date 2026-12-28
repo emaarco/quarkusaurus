@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:ad601ea4bf68addf505599d79bae4445d132968940e4a53f8dd7bf61ba7dec92",
+  "pageVersion": "sha256:3f0e498d20d7570bd6269743888fa27081ac91fa57119d561a75ab4f1204cae8",
   "claims": [
     {
       "id": "claim_662b53eeee504fcd9d26ad005cc8d67e",
@@ -87,10 +87,24 @@
           "version": "repo-lines-v1:sha256:8f8d19994ccbd4baca12070e46dce982964179bcd116a3a0680d6d520d49821a:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDE2NTZhMmE3ZjE1MDUwZjk3ZGIwNmQ5ZmY3NzM2NGIyYjY2MDAwYjA1MGY1YTMwMGM2ZjFiY2Y3YjlhN2MxYyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZWU5MThmYzI5YmNlNjIyODhhODkwY2Q4MDllMzVmOTNlZmVjZTZmNjg0OThjNThhNTZiNDcyMWM1M2Y5NzAwOCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNDkzMTA1Zjk4Njk0NjkzZDM4NjI2MjcyY2E2NGZlMjg5ODgyYTBhYTRhZTY5OGQ4ODMzNTA5YzY2NzEyMzE0NyJ9"
         }
       ]
+    },
+    {
+      "id": "claim_d5a8a0c9d8a548d79c9a9bc0ba6d7cd4",
+      "statement": "ArchUnit tests enforce the hexagonal layering: ports are accessible only by services and matching adapters, domain accesses no other layer, domain depends only on java/kotlin/jetbrains packages, services implement exactly one inbound port, and rules fail if they match no classes.",
+      "evidence": [
+        {
+          "resource": "repo://src/test/kotlin/de/emaarco/architecture/HexagonalArchitectureTest.kt#L24-L142",
+          "version": "repo-lines-v1:sha256:853531cc82d5f37ef91c7b0829ba74260d95b8af70772da902ab10689a1562dd:eyJzZWxlY3RlZExpbmVDb3VudCI6MTE5LCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiI2YjczYmZmMzUwMjBkYzc3YzU1MzM4YWZkM2JhODE0M2E3ZWEwZGU3NmEyYjhiNzcwM2FkNTI3OWI3MjE1NzhlIiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiI0MTJjYTM0NWNjZjc1YmY5YzA4MDZiY2U2OTViZThkZTgwOGI3OTk4NDI1MWE3YTU0ZDIwMmNmNjEwMWRkNDUxIiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MywicHJlY2VkaW5nQ29udGV4dEhhc2giOiJkMGExYzhiNTMzOTA4MjBjYzNjZjgwYWY5YTEzY2RlZDEzNzY1ZDM4ZDhjMWI5ZWYyMzQ5YjcyODNmOWJkN2IyIiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MCwiZm9sbG93aW5nQ29udGV4dEhhc2giOiJlM2IwYzQ0Mjk4ZmMxYzE0OWFmYmY0Yzg5OTZmYjkyNDI3YWU0MWU0NjQ5YjkzNGNhNDk1OTkxYjc4NTJiODU1In0"
+        },
+        {
+          "resource": "repo://src/test/kotlin/de/emaarco/architecture/condition/InterfaceImplementationConditions.kt",
+          "version": "repo-file-v1:sha256:8ba222603b2790f783513103d9e92ec99ad64ac05ab4420b12e639ee3b5a8258"
+        }
+      ]
     }
   ],
   "verification": {
     "by": "openwiki/0.5.2",
-    "at": "2026-09-21T12:11:58.712Z"
+    "at": "2026-12-28T15:38:53.484Z"
   }
 }

@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:42d9d085fd9fee1552415dcfaeb0ef0b21137f4be09f626c1544132b30d962ec",
+  "pageVersion": "sha256:fd5474dbbb82715392c444cc692d23ddac51597cbb8c314b7908bfcf35f8b29d",
   "claims": [
     {
       "id": "claim_e0a5672a6b6941c3baeff7cf2fae297d",
@@ -77,10 +77,24 @@
           "version": "repo-lines-v1:sha256:48b9230d9f36521e03e014c731cb6aa44ce85b93a87a955ce7f2bd718d45e8f7:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOWVlN2E1MThhOWY2MDA5MDRiNTFjMmQ1NDUyMGY3MWVkNzdlNzUwOTA4NzA4OWVjYmJkYzA4MzBkZjQyMzVlYyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDEyY2EzNDVjY2Y3NWJmOWMwODA2YmNlNjk1YmU4ZGU4MDhiNzk5ODQyNTFhN2E1NGQyMDJjZjYxMDFkZDQ1MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjAsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
         }
       ]
+    },
+    {
+      "id": "claim_6f5b61c855f74c488d83c079ae519a53",
+      "statement": "The build adds ArchUnit as a standalone test dependency from the version catalog, alongside the dependency bundles.",
+      "evidence": [
+        {
+          "resource": "repo://build.gradle.kts#L17-L21",
+          "version": "repo-lines-v1:sha256:d12ea7b0334b2d006d31f16cda28ce0b9c343c15bc2ed399c89e51ef32b6742a:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMWFkZGU5MWEwYTA3MTQwYjQ4OTNmMDJkMDRkZGRlOGZlZjg1ODFlZDQ2NTc2NTg0ZTRmYzlmYTAyYWMxNWZlOSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNzRkNjJiMmNjZmNiNzAyM2IxOTJiYjc3ODYwNDIxNmViMTNjN2E4ZjQ2MTU3YTBmN2UwNjgwYjUxNDJkZDQ5MCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNDEyZTBkN2NlYzgzMjEzZmEyNGM2NzMxNDFjMjlmODQxZjY3NTVmNDUxMjE5NzYwYzcxOGIyZDBlNDFhMTg4ZiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMjUwZGZmNTJiZjk4NDhhMzZjOTM5YjgyOTA5Y2I5MjE1NzMwNDExODYzZmYyZjRiZDM2N2RlZThkYjJiNjFhYSJ9"
+        },
+        {
+          "resource": "repo://gradle/libs.versions.toml",
+          "version": "repo-file-v1:sha256:787d2a93db2bcc4c854526e4670e8321358630ca1438b7c738a3ccaec9205da7"
+        }
+      ]
     }
   ],
   "verification": {
     "by": "openwiki/0.5.2",
-    "at": "2026-11-09T15:15:22.468Z"
+    "at": "2026-12-28T15:38:53.484Z"
   }
 }

@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:48a51142d9be94870a7f3cf1341848acc95e37fd6b48a7a6bca2fe06c88f0915",
+  "pageVersion": "sha256:4602b23f0e6d445b5b69cc1b680ac4ca9acea1b8d3d4c4fea4e996a4b8591b2a",
   "claims": [
     {
       "id": "claim_d0b96ff3cb2e403c84978e8ef9d74d42",
@@ -59,10 +59,24 @@
           "version": "repo-lines-v1:sha256:f22b71d009c31472b3abe598fcc45f2480684363f50e2e427fa17e1a0b4f6490:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNGNmMDllYjBjNTc0NGZiOTczMzFiOThmZjNmYmYwNWE2MDJiYTNmN2Y2N2U1ZGE1YmU5MDk1MDMzZjYyNTgyNSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDg5M2Y0MGUzNzgxZWI4OTZjODJkMDQ2YTA4MDY3YTExZTM1Y2RmMmYxZGZhZjI2ZmVhOTBiOGRiNjY3NjQxMyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMmQ0M2RmZGNjMjM3Mzg4OWQyNzcxYTQ3Njk4Njg5NDkzMjI0N2I1YTU0NmM4MzU2OWI2MTI3MzM3OGIyNDYxMSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjEsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNzNkYjBjNmQxMWFmMDdlMWVmMDE4MzM3MWE2N2JmOTkwYTQzOThmNDlmMTRkNzdhZmE1NzIzOWM1NGUzOTIwYiJ9"
         }
       ]
+    },
+    {
+      "id": "claim_3562db3a847f44898d562799e69485ee",
+      "statement": "ArchitectureTest runs the shared HexagonalArchitectureTest rules against production classes of de.emaarco.example as plain JUnit tests, without booting Quarkus.",
+      "evidence": [
+        {
+          "resource": "repo://src/test/kotlin/de/emaarco/architecture/HexagonalArchitectureTest.kt#L14-L24",
+          "version": "repo-lines-v1:sha256:8165b5615ee28d5ca0ab22723f6367568842401508552e2b8a7862bd2fd13d11:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZlMDVkNTA1NzQ2YjM5ZWUwNzE1YjQyODUyNDQ5YTI5NjU2MDY4NjE4Mzc4ZWQ0ZmFiNGRmNzRkN2U2YWI3YWMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjZiNzNiZmYzNTAyMGRjNzdjNTUzMzhhZmQzYmE4MTQzYTdlYTBkZTc2YTJiOGI3NzAzYWQ1Mjc5YjcyMTU3OGUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjZlY2VlMDc4ZGVmN2VhYzBjMGZmOWVhOGNjMTY3MzQwNTc5MTEyODM0ODM5NTUyZTFkN2Y5NmJlMDRkZjVjMzIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjEzMjU4MTE2M2NjYWRhYjQ1YWNlODAyNDllNDkxNjVmMTFlODc3YmJjMjQ5YzMzNjVhM2FiNTRhNzdhNjIyY2IifQ"
+        },
+        {
+          "resource": "repo://src/test/kotlin/de/emaarco/example/ArchitectureTest.kt",
+          "version": "repo-file-v1:sha256:e6a38c8ab2456bb2921be4f5adc5e3eaa81ea33b1a059e2202ad6e7d087a9551"
+        }
+      ]
     }
   ],
   "verification": {
     "by": "openwiki/0.5.2",
-    "at": "2026-09-21T12:11:58.712Z"
+    "at": "2026-12-28T15:38:53.484Z"
   }
 }
