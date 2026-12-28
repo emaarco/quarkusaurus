@@ -3,9 +3,6 @@ type: operations
 title: CI and Repository Automation
 description: The GitHub Actions workflows that build and test every pull request, keep dependencies current through Dependabot with auto-merge, and generate and publish this OpenWiki.
 tags: [ci, github-actions, dependabot, automerge, openwiki, github-pages]
-verified:
-  - by: openwiki/0.5.2
-    at: 2026-12-07T18:31:32.278Z
 sources:
   - id: openwiki-source-1307a98427393d045f958ba3
     resource: repo://.github/CODEOWNERS
@@ -21,7 +18,12 @@ sources:
     resource: repo://.github/workflows/openwiki-update.yml
   - id: openwiki-source-f5a489e5822d87c0b8fc66ef
     resource: repo://.mcp.json
-generated: { by: "claude-code", at: "2026-12-07T18:31:32.278Z" }
+  - id: openwiki-source-7c03237a6b57ffb3e526a51b
+    resource: repo://.nvmrc
+generated: { by: "claude-code", at: "2026-12-28T15:38:53.484Z" }
+verified:
+  - by: openwiki/0.5.2
+    at: 2026-12-28T15:38:53.484Z
 ---
 
 # CI and Repository Automation
@@ -48,7 +50,7 @@ The job runs, in order:
 
 1. Checkout and JDK 21 (Temurin) with Gradle caching.
 2. `./gradlew build --no-daemon`, which compiles, runs the RestAssured `@QuarkusTest` and `@QuarkusIntegrationTest` suites, and produces `build/quarkus-app/quarkus-run.jar`.
-3. Node.js 22 with npm caching keyed on `e2e/package-lock.json`, then `npm ci` and Chromium installation for Playwright.
+3. Node.js, with the version read from the repository's `.nvmrc` (currently 26.15.1), and npm caching keyed on `e2e/package-lock.json`, then `npm ci` and Chromium installation for Playwright.
 4. `npm test` in `e2e/`, which boots the packaged jar and runs the browser tests.
 5. Upload of `e2e/playwright-report/` as an artifact, retained for seven days, even when tests fail.
 

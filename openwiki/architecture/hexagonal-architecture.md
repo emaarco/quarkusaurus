@@ -5,7 +5,7 @@ description: How Quarkusaurus applies ports and adapters across its domain, appl
 tags: [architecture, hexagonal, ports-and-adapters, cdi, kotlin]
 verified:
   - by: openwiki/0.5.2
-    at: 2026-09-21T12:11:58.712Z
+    at: 2026-12-28T15:38:53.484Z
 sources:
   - id: openwiki-source-2a9daaac1604f238ef4c63fb
     resource: repo://build.gradle.kts
@@ -27,7 +27,11 @@ sources:
     resource: repo://src/main/kotlin/de/emaarco/example/application/service/LoadTasksService.kt
   - id: openwiki-source-8c6b2e86931c2431c0ffd968
     resource: repo://src/main/kotlin/de/emaarco/example/domain/Task.kt
-generated: { by: "claude-code", at: "2026-09-16T13:49:10.171Z" }
+  - id: openwiki-source-15837caaa697e6210bcb44b8
+    resource: repo://src/test/kotlin/de/emaarco/architecture/condition/InterfaceImplementationConditions.kt
+  - id: openwiki-source-64135eebfb5f6318ef920344
+    resource: repo://src/test/kotlin/de/emaarco/architecture/HexagonalArchitectureTest.kt
+generated: { by: "claude-code", at: "2026-12-28T15:38:53.484Z" }
 ---
 
 # Hexagonal Architecture
@@ -91,6 +95,18 @@ Quarkus Arc resolves every binding by type without any producer or qualifier:
 - Controllers use `@Inject lateinit var` field injection for their use case. Each use-case interface has exactly one implementation.
 
 Kotlin classes are final by default, which would break Arc's client proxies for `@ApplicationScoped` beans. The build applies the `kotlin-allopen` plugin to classes annotated with `jakarta.ws.rs.Path`, `jakarta.enterprise.context.ApplicationScoped`, and `io.quarkus.test.junit.QuarkusTest`, so no class in the code base needs an explicit `open` modifier. The base test class `TaskResourceTest` is still declared `open` explicitly because it is subclassed by the integration test.
+
+## Enforcement with ArchUnit
+
+The layering is checked by tests, not just convention. The abstract `HexagonalArchitectureTest` (in `src/test/kotlin/de/emaarco/architecture/`) takes a root package, and `example/ArchitectureTest` runs it for `de.emaarco.example`. Its rules, evaluated against production classes only:
+
+- **Layered architecture:** inbound ports may only be accessed by services and inbound adapters; outbound ports only by services and outbound adapters; adapters and services may not be accessed by any layer; the domain may not access any other layer. Every class must belong to a layer.
+- **Technology-neutral domain:** domain classes may depend only on the domain itself, `java..`, `kotlin..`, `org.jetbrains..` and primitives.
+- **Ports are interfaces:** top-level classes under `application.port..` must be interfaces.
+- **One use case per service:** each top-level service implements exactly one inbound port (custom condition in `InterfaceImplementationConditions`).
+- **Outbound adapters implement an outbound port.**
+
+Each rule must match at least one class, so renaming a package without updating the rules fails the build rather than passing vacuously.
 
 ## Extension seams
 

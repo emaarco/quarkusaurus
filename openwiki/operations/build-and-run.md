@@ -20,10 +20,10 @@ sources:
     resource: repo://src/main/docker/Dockerfile.native
   - id: openwiki-source-ece093ad10b91f3da0b7e34f
     resource: repo://src/main/resources/application.properties
-generated: { by: "claude-code", at: "2026-11-09T15:15:22.468Z" }
+generated: { by: "claude-code", at: "2026-12-28T15:38:53.484Z" }
 verified:
   - by: openwiki/0.5.2
-    at: 2026-11-09T15:15:22.468Z
+    at: 2026-12-28T15:38:53.484Z
 ---
 
 # Build and Run
@@ -42,7 +42,7 @@ Quarkusaurus is a single-module Gradle project driven by the Gradle wrapper. Eve
 
 ### Dependency bundles
 
-The build never lists individual artifacts. It imports the Quarkus BOM as an `enforcedPlatform` and then adds four bundles from the catalog:
+The build imports the Quarkus BOM as an `enforcedPlatform` and then adds four bundles from the catalog, plus one standalone test library (`libs.archunit`, ArchUnit, used by the architecture tests):
 
 - `quarkus-core`: `quarkus-kotlin` and `quarkus-arc` (CDI).
 - `quarkus-rest`: `quarkus-resteasy` and `quarkus-resteasy-jackson`, the classic RESTEasy stack with JSON.

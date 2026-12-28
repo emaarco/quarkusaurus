@@ -5,7 +5,7 @@ description: What Quarkusaurus is, the commands to build, run, and test it, and 
 tags: [overview, quickstart, navigation, quarkus, kotlin]
 verified:
   - by: openwiki/0.5.2
-    at: 2026-11-09T15:15:22.468Z
+    at: 2026-12-28T15:38:53.484Z
 sources:
   - id: openwiki-source-2a9daaac1604f238ef4c63fb
     resource: repo://build.gradle.kts
@@ -19,7 +19,7 @@ sources:
     resource: repo://src/main/kotlin/de/emaarco/example/adapter/outbound/InMemoryTaskRepository.kt
   - id: openwiki-source-94dabaf0e1b66e77d76d432d
     resource: repo://src/main/kotlin/de/emaarco/example/application/service/CreateTaskService.kt
-generated: { by: "claude-code", at: "2026-11-09T15:15:22.468Z" }
+generated: { by: "claude-code", at: "2026-12-28T15:38:53.484Z" }
 ---
 
 # Quickstart
@@ -57,7 +57,7 @@ Controllers depend on use-case interfaces, services implement them and call outb
 
 | I want to... | Read |
 |--------------|------|
-| Understand the layering and dependency rules | [Hexagonal Architecture](architecture/hexagonal-architecture.md) |
+| Understand the layering and dependency rules (enforced by ArchUnit tests) | [Hexagonal Architecture](architecture/hexagonal-architecture.md) |
 | Know how tasks get ids and where they are stored | [Task Domain and In-Memory Persistence](architecture/task-domain-and-persistence.md) |
 | Call or change the `/tasks` endpoints | [Tasks REST API](api/tasks-rest-api.md) |
 | Change the web page or its API calls | [Dino To-Do Frontend](frontend/dino-todo-ui.md) |
