@@ -6,6 +6,8 @@ updates:
     directory: "/"
     schedule:
       interval: "monthly"
+    labels:
+      - "dependencies"
     cooldown:
       default-days: 7
       semver-major-days: 14
@@ -23,6 +25,8 @@ updates:
     directory: "/e2e"
     schedule:
       interval: "monthly"
+    labels:
+      - "dependencies"
     cooldown:
       default-days: 7
       semver-major-days: 14
@@ -40,6 +44,8 @@ updates:
     directory: "/"
     schedule:
       interval: "monthly"
+    labels:
+      - "dependencies"
     cooldown:
       default-days: 7
     groups:
