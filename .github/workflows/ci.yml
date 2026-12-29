@@ -24,6 +24,9 @@ jobs:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
+      - name: Claude Code reads every AGENTS.md
+        uses: Miragon/actions/validate-agents-md@d6fa23c44e9ec42a949d73646c963928ccd88229 # v2.1.0
+
       - name: Set up JDK 21
         uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
         with:
