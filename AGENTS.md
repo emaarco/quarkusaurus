@@ -62,8 +62,8 @@ Adapters → Ports → Application Services → Domain
 Controllers depend on use case interfaces, services implement use cases and call outbound ports, repositories implement outbound ports.
 
 ### Key Technologies
-- **Quarkus 4.0.1** - Application framework
-- **Kotlin 2.4.21** - Primary language
+- **Quarkus 4.0.2.1** - Application framework
+- **Kotlin 2.5.0** - Primary language
 - **Java 21** - JVM target
 - **JAX-RS (RESTEasy)** - REST API endpoints
 - **Jackson** - JSON serialization
